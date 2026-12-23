@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Identify an object from a photo with SNAP & FIND.">
+  <title>SNAP &amp; FIND</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/script.js" defer></script>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <a class="logo" href="/">SNAP <span>&amp;</span> FIND</a>
+      <nav aria-label="Main navigation">
+        <a href="#scanner">Identify</a>
+        <a href="#how-it-works">How it works</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <span class="badge">AI-powered visual identification</span>
+        <h1>See it. Snap it. <span>Find it.</span></h1>
+        <p>Upload a photo or use your camera to identify an everyday object.</p>
+      </section>
+
+      <section class="panel" id="scanner" aria-labelledby="scanner-title">
+        <h2 id="scanner-title">Identify an object</h2>
+        <p class="muted">Use a clear photo with one main object. Your image is sent to the configured vision service for analysis.</p>
+
+        <div class="actions">
+          <button class="primary" id="chooseImageBtn" type="button">Upload image</button>
+          <button id="startCameraBtn" type="button">Open camera</button>
+          <button id="captureBtn" type="button" hidden>Take photo</button>
+          <button id="stopCameraBtn" type="button" hidden>Close camera</button>
+        </div>
+
+        <input id="imageInput" type="file" accept="image/*" hidden>
+        <video id="cameraPreview" autoplay playsinline muted hidden></video>
+        <canvas id="captureCanvas" hidden></canvas>
+        <img id="imagePreview" alt="Selected image preview" hidden>
+
+        <div class="row">
+          <button class="primary" id="analyzeBtn" type="button" disabled>Analyze image</button>
+          <button id="clearBtn" type="button" disabled>Clear</button>
+        </div>
+        <p id="status" class="status" role="status" aria-live="polite">Choose an image to begin.</p>
+      </section>
+
+      <section class="panel" id="results" aria-labelledby="results-title" hidden>
+        <h2 id="results-title">Identification result</h2>
+        <div id="resultList" class="result-list"></div>
+      </section>
+
+      <section class="panel" id="how-it-works">
+        <h2>How it works</h2>
+        <ol>
+          <li>Choose a photo or take one with your camera.</li>
+          <li>Press “Analyze image”.</li>
+          <li>Review the object's identification and confidence.</li>
+        </ol>
+        <p class="muted">This starter version identifies objects only. Live shopping listings and verified market prices are not connected yet.</p>
+      </section>
+    </main>
+
+    <footer>SNAP &amp; FIND — object identification demo</footer>
+  </div>
+</body>
+</html>
